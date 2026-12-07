@@ -53,8 +53,8 @@ python 01-quickstart/quickstart.py
 
 The first time, it asks for your key and saves it in `.env` (git ignores it). Or `cp .env.example .env` and fill it in.
 
-**Which LLM?** By default the examples send the masked text to a model on the Bineric API, so one key is
-all you need. To use OpenAI, Azure OpenAI, Mistral, a local model or anything else that speaks the OpenAI API,
+**Which LLM?** By default the examples send the masked text to a model on the Bineric API, so one key
+(with credit on it: the API is pay as you go) is all you need. To use OpenAI, Azure OpenAI, Mistral, a local model or anything else that speaks the OpenAI API,
 set `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` in `.env`. That is the point: Heimdal sits in front of
 whatever model you already use.
 
@@ -71,7 +71,7 @@ curl https://api.bineric.com/v1/privacy/mask \
 {
   "text": "Hallo, ich bin [PERSON_1], IBAN [ACCOUNT_1].",
   "mapping": {"[PERSON_1]": "Lukas Schmidt", "[ACCOUNT_1]": "DE89 3704 0044 0532 0130 00"},
-  "usage": {"characters": 61, "cost": 0.000061}
+  "usage": {"characters": 63, "cost": 0.000063}
 }
 ```
 
