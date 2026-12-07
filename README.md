@@ -40,8 +40,7 @@ The same in any of 25 European languages, with each country's national ID format
 ## Setup
 
 **1. Get an API key.** Sign up at [platform.bineric.com](https://platform.bineric.com/signup), open
-**API keys** and click **Generate Key**. Or try Heimdal first in the
-[free playground](https://platform.bineric.com/dashboard/heimdal).
+**API keys** and click **Generate Key**.
 
 **2. Run an example.**
 
@@ -95,7 +94,6 @@ Plus your own patterns, and an allow list of words that are never masked.
 ## Price
 
 **$1.00 per million characters** for mask and detect: about $0.006 for a 1,000-word document. Restore is free.
-The [playground](https://platform.bineric.com/dashboard/heimdal) is free, 200 tries a day.
 
 ## Good to know
 
