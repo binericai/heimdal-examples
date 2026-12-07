@@ -8,11 +8,24 @@
 Runnable examples for **Bineric Heimdal**, the privacy filter for LLMs. Each one is a single short file.
 
 ```text
-What your user writes   Hei! Jeg heter Kari Nordmann (fnr 01019012399). Kortet mitt 4925 0000 1234 5678 ble belastet to ganger.
-What the LLM sees       Hei! Jeg heter [PERSON_1] (fnr [FNR_1]). Kortet mitt [CARD_1] ble belastet to ganger.
-What the LLM answers    Hei [PERSON_1], beklager at kortet [CARD_1] ble belastet to ganger ...
-What your user gets     Hei Kari Nordmann, beklager at kortet 4925 0000 1234 5678 ble belastet to ganger ...
+What your user writes   Hi, I'm Emma Clarke. My card 4111 1111 1111 1111 was charged twice. Call me on +44 7700 900123.
+What the LLM sees       Hi, I'm [PERSON_1]. My card [CARD_1] was charged twice. Call me on [PHONE_1].
+What the LLM answers    Dear [PERSON_1], we have refunded the second charge on card [CARD_1] ...
+What your user gets     Dear Emma Clarke, we have refunded the second charge on card 4111 1111 1111 1111 ...
 ```
+
+The same in any of 25 European languages, with each country's national ID format (real API output):
+
+| Language | What your user writes | What the LLM sees |
+|---|---|---|
+| German | Guten Tag, ich bin Lukas Schmidt, Steuer-ID 12 345 678 901. Bitte überweisen Sie die Erstattung auf DE89 3704 0044 0532 0130 00. | Guten Tag, ich bin [PERSON_1], Steuer-ID [ID_CODE_1]. Bitte überweisen Sie die Erstattung auf [ACCOUNT_1]. |
+| French | Bonjour, je suis Camille Dubois, née le 14/03/1988. Mon numéro de sécurité sociale est 2 88 03 75 115 042 87, appelez-moi au 06 12 34 56 78. | Bonjour, je suis [PERSON_1], née le [DATE_OF_BIRTH_1]. Mon numéro de sécurité sociale est [ID_CODE_1], appelez-moi au [PHONE_1]. |
+| Spanish | Hola, soy Javier Martínez López, DNI 12345678Z. Vivo en Calle Mayor 15, 28013 Madrid. Mi tarjeta 4111 1111 1111 1111 fue cobrada dos veces. | Hola, soy [PERSON_1], DNI [ID_CODE_1]. Vivo en [ADDRESS_1]. Mi tarjeta [CARD_1] fue cobrada dos veces. |
+| Italian | Buongiorno, sono Giulia Rossi, codice fiscale RSSGLI85M41H501Z. La mia email è giulia.rossi@example.it e il mio IBAN è IT60 X054 2811 1010 0000 0123 456. | Buongiorno, sono [PERSON_1], codice fiscale [ID_CODE_1]. La mia email è [EMAIL_1] e il mio IBAN è [ACCOUNT_1]. |
+| Polish | Dzień dobry, nazywam się Piotr Kowalski, PESEL 85031207159. Proszę o kontakt pod numerem 501 234 567. | Dzień dobry, nazywam się [PERSON_1], PESEL [ID_CODE_1]. Proszę o kontakt pod numerem [PHONE_1]. |
+| Swedish | Hej, jag heter Anna Lindqvist, personnummer 19850312-2398. Jag har flyttat till Storgatan 12, 114 51 Stockholm. | Hej, jag heter [PERSON_1], personnummer [ID_CODE_1]. Jag har flyttat till [ADDRESS_1]. |
+| Greek | Καλημέρα, είμαι η Μαρία Παπαδοπούλου, ΑΜΚΑ 01018512345. Το τηλέφωνό μου είναι 694 123 4567. | Καλημέρα, είμαι η [PERSON_1], ΑΜΚΑ [ID_CODE_1]. Το τηλέφωνό μου είναι [PHONE_1]. |
+| Czech | Dobrý den, jmenuji se Jan Novák, rodné číslo 736028/5163. Můj e-mail je jan.novak@example.cz. | Dobrý den, jmenuji se [PERSON_1], rodné číslo [ID_CODE_1]. Můj e-mail je [EMAIL_1]. |
 
 | Example | What it shows |
 |---|---|
@@ -71,7 +84,7 @@ Send `text` to your LLM. Keep `mapping` on your side and use it to put the value
 | | |
 |---|---|
 | **People** | names, dates of birth, usernames |
-| **National IDs** | Norwegian fødselsnummer, Swedish personnummer, Danish CPR, Finnish henkilötunnus, Polish PESEL, Dutch BSN, Spanish DNI, Italian codice fiscale, French NIR and more; passport, tax and social security numbers |
+| **National IDs** | German Steuer-ID, French NIR, Spanish DNI, Italian codice fiscale, Polish PESEL, Dutch BSN, Greek AMKA, Czech rodné číslo, Romanian CNP, Nordic personal ID numbers and more; passport, tax and social security numbers |
 | **Contact and location** | phone numbers, emails, addresses, IP addresses, licence plates |
 | **Money** | IBANs, account and card numbers, CVV codes |
 | **Secrets** | passwords, one-time codes, API keys, tokens |

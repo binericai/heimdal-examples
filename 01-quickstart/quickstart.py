@@ -10,8 +10,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from heimdal import llm_client, mask, restore, show  # noqa: E402
 
 message = (
-    "Hei! Jeg heter Kari Nordmann (fnr 01019012399). Kortet mitt 4925 0000 1234 5678 ble belastet to ganger "
-    "for samme bestilling. Ring meg på 912 34 567 eller skriv til kari.nordmann@example.no. Svar på norsk."
+    "Guten Tag, ich bin Lukas Schmidt, Steuer-ID 12 345 678 901. Meine Karte 4925 0000 1234 5678 wurde zweimal "
+    "belastet. Bitte erstatten Sie den Betrag auf DE89 3704 0044 0532 0130 00 und rufen Sie mich unter "
+    "+49 151 23456789 an. Antworten Sie bitte auf Deutsch."
 )
 
 # 1. Mask. The LLM will only ever see placeholders.
