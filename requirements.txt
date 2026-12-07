@@ -1,0 +1,4 @@
+requests>=2.28
+openai>=1.40
+# 04-documents/make_sample.py only
+python-docx>=1.1
